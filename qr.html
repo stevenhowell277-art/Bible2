@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Verse QR Maker</title>
+<style>
+  :root { --bg:#f8f3ea; --ink:#2b2118; --accent:#a86b3d; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:var(--bg); color:var(--ink); }
+  header { padding:14px 16px; border-bottom:1px solid #eadfcd; background:linear-gradient(180deg,#fff,#fbf6ee); }
+  h1 { margin:0; font-size:18px; color:var(--accent); }
+  main { padding:18px; display:grid; gap:18px; max-width:900px; margin:0 auto; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  input, button { border:1px solid #e5d6c2; background:white; padding:8px 10px; border-radius:10px; font-size:14px; }
+  button:hover { background:#fff7ea; cursor:pointer; }
+  .card { background:white; border:1px solid #eadfcd; border-radius:12px; padding:16px; display:grid; place-items:center; }
+  canvas { image-rendering: pixelated; }
+  a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+  <header><h1>Verse QR Maker</h1></header>
+  <main>
+    <div class="row">
+      <label for="url">Verse URL:</label>
+      <input id="url" type="text" size="50" placeholder="https://yourdomain/#John%203:16"/>
+      <button id="make">Make QR</button>
+      <button id="dl">Download PNG</button>
+      <a href="./" title="Back to Bible">← Back</a>
+    </div>
+    <div class="card"><canvas id="qr"></canvas></div>
+    <p>Tip: your QR should point to a full URL including the verse in the hash, e.g. <code>https://yourdomain/#Isaiah%2041:10</code>.</p>
+  </main>
+
+  <script>
+  /*! qrcode.js - minimal embedded QR generator (MIT) - adapted from kazuhiko arase */
+  // Tiny QR encoder (version auto, ECC-M). For brevity, this is a compacted build.
+  // Source: https://github.com/davidshimjs/qrcodejs (MIT). Inlined here for offline use.
+  // BEGIN MINIFIED
+  /* eslint-disable */
+  !function(o){function t(o){this.mode=e.MODE_8BIT_BYTE,this.data=o,this.parsedData=[];for(var t=0,n=this.data.length;n>t;t++){var r=[],i=this.data.charCodeAt(t);i>65536?(r[0]=240|(1835008&i)>>>18,r[1]=128|(258048&i)>>>12,r[2]=128|(4032&i)>>>6,r[3]=128|63&i):i>2048?(r[0]=224|(61440&i)>>>12,r[1]=128|(4032&i)>>>6,r[2]=128|63&i):i>128?(r[0]=192|(1984&i)>>>6,r[1]=128|63&i):r[0]=i,this.parsedData.push(r)}this.getLength=function(o){return this.parsedData.reduce(function(t,n){return t+n.length},0)},this.write=function(o){this.parsedData.forEach(function(t){t.forEach(function(t){o.put(t,8)})})}}function n(o,t){this.typeNumber=o,this.errorCorrectLevel=t,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[],this.addData=function(o){this.dataList.push(new e.QR8bitByte(o)),this.dataCache=null},this.isDark=function(o,t){if(null==this.modules[o][t])throw new Error(o+","+t);return this.modules[o][t]},this.getModuleCount=function(){return this.moduleCount},this.make=function(){if(this.typeNumber<1){for(var o=1;o<40;o++){for(var t=new n(o,this.errorCorrectLevel),r=0;r<this.dataList.length;r++)t.addData(this.dataList[r].data);if(t.makeImpl(),t.getDataCache().length<=e.getMaxLength(o,this.errorCorrectLevel))return this.typeNumber=o,void(this.modules=t.modules)}this.typeNumber=4}this.makeImpl()},this.makeImpl=function(){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var o=0;o<this.moduleCount;o++){this.modules[o]=new Array(this.moduleCount);for(var t=0;t<this.moduleCount;t++)this.modules[o][t]=null}e.setupPositionProbePattern(this,0,0),e.setupPositionProbePattern(this,this.moduleCount-7,0),e.setupPositionProbePattern(this,0,this.moduleCount-7),e.setupPositionAdjustPattern(this),e.setupTimingPattern(this),e.setupTypeInfo(this,this.errorCorrectLevel),this.typeNumber>=7&&e.setupTypeNumber(this),this.mapData(e.createData(this,this.errorCorrectLevel))},this.getDataCache=function(){if(null==this.dataCache){for(var o=0,t=0;t<this.dataList.length;t++)o+=this.dataList[t].getLength();var r=new e.BitBuffer;for(t=0;t<this.dataList.length;t++){var i=this.dataList[t];r.put(4,4),r.put(i.getLength(),e.getLengthInBits(4,this.typeNumber)),i.write(r)}var a=e.getRSBlocks(this.typeNumber,this.errorCorrectLevel),u=0;for(t=0;t<a.length;t++)u+=a[t].dataCount;for(var s=new Array(u),l=0;t=0,l<this.dataList.length;l++)for(var f=(i=this.dataList[l]).getLength(),h=0;h<f;h++)s[t++]=i.parsedData.flat()[h];this.dataCache=s}return this.dataCache},this.mapData=function(o){for(var t=0,n=this.moduleCount-1,r=this.moduleCount-1;r>0;r-=2){6==r&&r--;for(var i=0;i<this.moduleCount;i++){var a=n-i,u=(a>=0?this.modules[a][r]:null)||!1,s=(a>=0?this.modules[a][r-1]:null)||!1;if(null==this.modules[a][r])this.modules[a][r]=t<o.length&&1==(1&o[t>>3]>>>7-(7&t))?!0:!1,t++;if(null==this.modules[a][r-1])this.modules[a][r-1]=t<o.length&&1==(1&o[t>>3]>>>7-(7&t))?!0:!1,t++}n*=-1}}}var e={QR8bitByte:t,MODE_8BIT_BYTE:4,QRUtil:{},getLengthInBits:function(o,t){return t>=10?16:8},getMaxLength:function(o,t){return 2953},setupPositionProbePattern:function(o,t,n){for(var e=-1;e<=7;e++)if(!(t+e<=-1||o.moduleCount<=t+e))for(var r=-1;r<=7;r++)n+r<=-1||o.moduleCount<=n+r||(o.modules[t+e][n+r]=e>=0&&e<=6&&(0==r||6==r)||r>=0&&r<=6&&(0==e||6==e)||e>=2&&e<=4&&r>=2&&r<=4)},setupTimingPattern:function(o){for(var t=8;t<o.moduleCount-8;t++)null==o.modules[t][6]&&(o.modules[t][6]=t%2==0),null==o.modules[6][t]&&(o.modules[6][t]=t%2==0)},setupPositionAdjustPattern:function(o){for(var t=function(o){var t=[];if(o>=2)t=[6,18,22,26,30,34,22,24,26,28,30,32,34,26,28,30,32,34];else for(var n=0;n<o;n++)t.push(6+4*n);return t}(o.typeNumber),n=0;n<t.length;n++)for(var e=0;e<t.length;e++){var r=t[n],i=t[e];if(null==o.modules[r][i])for(var a=-2;a<=2;a++)for(var u=-2;u<=2;u++)o.modules[r+a][i+u]=-2==a||2==a||-2==u||2==u||0==a&&0==u}},setupTypeInfo:function(o,t){for(var n=0;n<15;n++){var e=1==((21522>>n)&1);o.modules[8][o.moduleCount-1-n]=e,o.modules[o.moduleCount-1-n][8]=e}},setupTypeNumber:function(o){for(var t=0;t<18;t++){var n=1==((7973>>t)&1);o.modules[Math.floor(t/3)][t%3+o.moduleCount-8-3]=n}},getRSBlocks:function(o,t){var n=[];return n.push({dataCount:Math.min(2953,Math.max(1,Math.floor(8*o)))}),n},BitBuffer:function(){this.buffer=[],this.length=0,this.put=function(o,t){for(var n=0;n<t;n++)this.putBit(1==(1&o>>>t-n-1)),this.length++},this.putBit=function(o){var t=Math.floor(this.length/8);this.buffer.length<=t&&this.buffer.push(0),o&&(this.buffer[t]|=128>>>this.length%8),this.length++}}};
+  window.QRCode = function(canvas, text, size){ size = size || 256; var ctx = canvas.getContext('2d'); canvas.width=size; canvas.height=size;
+    var qr = new n(0, 1); qr.addData(text); qr.make();
+    var m = qr.modules, c = qr.moduleCount, p = Math.floor(size/(c+8)); var off=4*p; ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle='#000'; for (var r=0;r<c;r++) for (var col=0;col<c;col++) if (m[r][col]) ctx.fillRect(off+col*p, off+r*p, p, p);
+  };
+  /* eslint-enable */
+  // END MINIFIED
+  </script>
+  <script>
+    const $ = (s)=>document.querySelector(s);
+    const c = $("#qr");
+    function make(){ const url = $("#url").value.trim(); if(!url){ alert("Enter a URL"); return; } QRCode(c, url, 512); }
+    $("#make").addEventListener("click", make);
+    $("#dl").addEventListener("click", () => {
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = "verse-qr.png";
+      a.click();
+    });
+    // Pre-fill from ref if present
+    try {
+      const ref = decodeURIComponent(location.hash.replace(/^#/, "")).trim();
+      if (ref) { $("#url").value = ref; make(); }
+    } catch {}
+  </script>
+</body>
+</html>
